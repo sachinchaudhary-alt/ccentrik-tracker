@@ -1,0 +1,26 @@
+{
+  "name": "ccentrik-tracker",
+  "version": "1.0.0",
+  "description": "Ccentrik Task Tracker by Sachin Chaudhary",
+  "author": "Sachin Chaudhary",
+  "license": "ISC",
+  "dependencies": {
+    "@cap-js/sqlite": "^1",
+    "@sap/cds": "^9.8.4",
+    "express": "^4"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db/tracker.db"
+        }
+      }
+    }
+  }
+}
