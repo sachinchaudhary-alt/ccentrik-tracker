@@ -1,26 +1,56 @@
 <!DOCTYPE html>
+<!--
+  FILE: app/index.html
+  PURPOSE: Yeh poore application ka FRONTEND hai — jo user browser mein dekhta hai.
+  Isme 3 cheezein hain:
+  1. HTML       = Page ka structure (kya kya dikhega)
+  2. CSS        = Design aur styling (kaisa dikhega)
+  3. JavaScript = Logic aur functionality (kaise kaam karega)
+
+  Yeh file SAP CAP ke OData API se baat karti hai fetch() ke zariye
+  aur data screen par dikhati hai — bina page reload kiye!
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <title>Ccentrik Tracker</title>
   <style>
+    /* ─── GLOBAL RESET ───
+       Sab elements ki default margin aur padding hatao
+       box-sizing: border-box se sizing consistent rehti hai */
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* Application ka overall background aur font */
     body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #1a1a1a; }
 
+    /* ─── LOGIN PAGE ───
+       Poori screen pe center mein dikhega — dark navy background */
     #loginPage { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #1a1a2e; }
-    .login-box { background: white; border-radius: 16px; padding: 40px; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
-    .login-box h1 { font-size: 24px; margin-bottom: 4px; color: #1a1a2e; }
+
+    /* White card jisme login form hai */
+    .login-box { background: #060a3f; border-radius: 16px; padding: 40px; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .login-box h1 { font-size: 24px; margin-bottom: 4px; color: #eeeeee; }
     .login-box p { font-size: 13px; color: #888; margin-bottom: 28px; }
+
+    /* Form fields */
     .form-group { margin-bottom: 16px; }
     .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #444; }
     .form-group input, .form-group select { width: 100%; padding: 12px 14px; border: 1.5px solid #e0e0e0; border-radius: 8px; font-size: 14px; font-family: 'Segoe UI', sans-serif; outline: none; transition: border-color 0.2s; }
     .form-group input:focus, .form-group select:focus { border-color: #4f46e5; }
+
+    /* Login button */
     .btn-primary { width: 100%; padding: 13px; background: #1a1a2e; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
     .btn-primary:hover { background: #2d2d4e; }
+
+    /* Galat password pe yeh red error dikhega */
     .error-msg { color: #ef4444; font-size: 13px; margin-top: 12px; text-align: center; display: none; }
     .login-footer { text-align: center; margin-top: 20px; font-size: 12px; color: #aaa; }
 
+    /* ─── DASHBOARD ───
+       Login hone ke baad dikhta hai — pehle hidden hota hai */
     #dashboard { display: none; }
+
+    /* Top navigation bar */
     .navbar { background: #1a1a2e; color: white; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
     .navbar h1 { font-size: 20px; letter-spacing: 1px; }
     .navbar-right { display: flex; align-items: center; gap: 16px; }
@@ -28,40 +58,53 @@
     .user-info span { color: white; font-weight: 600; }
     .logout-btn { background: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; cursor: pointer; }
 
+    /* ─── STATS CARDS ───
+       4 cards — Total, Pending, InProgress, Done tasks ke liye */
     .stats { display: flex; gap: 20px; padding: 24px 32px; }
     .stat-card { background: white; border-radius: 12px; padding: 20px 28px; flex: 1; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #4f46e5; }
-    .stat-card:nth-child(2) { border-left-color: #10b981; }
-    .stat-card:nth-child(3) { border-left-color: #f59e0b; }
-    .stat-card:nth-child(4) { border-left-color: #ef4444; }
+    .stat-card:nth-child(2) { border-left-color: #10b981; } /* Green = Pending */
+    .stat-card:nth-child(3) { border-left-color: #f59e0b; } /* Yellow = InProgress */
+    .stat-card:nth-child(4) { border-left-color: #ef4444; } /* Red = Done */
     .stat-card .num { font-size: 32px; font-weight: 700; }
     .stat-card .label { font-size: 13px; color: #888; margin-top: 4px; }
 
+    /* ─── GRID LAYOUT ───
+       2 column grid — Tasks full width, Users aur Teams side by side */
     .content { padding: 0 32px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
     .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; margin-bottom: 16px; }
     .card-header h2 { font-size: 16px; color: #1a1a2e; }
     .btn-add { background: #4f46e5; color: white; border: none; padding: 7px 14px; border-radius: 8px; font-size: 12px; cursor: pointer; }
 
+    /* Table styles */
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th { text-align: left; padding: 8px; color: #888; font-weight: 600; border-bottom: 1px solid #f0f2f5; }
     td { padding: 10px 8px; border-bottom: 1px solid #f9f9f9; }
     tr:last-child td { border-bottom: none; }
+
+    /* Task rows clickable hain — click karo chat khulti hai */
     .task-row { cursor: pointer; transition: background 0.15s; }
     .task-row:hover { background: #f0f2f5; }
 
+    /* ─── BADGES ───
+       Priority aur Status ke liye colored tags */
     .badge { padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; }
-    .High { background: #fee2e2; color: #ef4444; }
-    .Medium { background: #fef3c7; color: #f59e0b; }
-    .Low { background: #d1fae5; color: #10b981; }
-    .Pending { background: #f0f2f5; color: #888; }
-    .InProgress { background: #dbeafe; color: #3b82f6; }
-    .Done { background: #d1fae5; color: #10b981; }
-    .admin { background: #ede9fe; color: #7c3aed; }
-    .manager { background: #dbeafe; color: #2563eb; }
-    .member { background: #f0f2f5; color: #888; }
+    .High { background: #fee2e2; color: #ef4444; }      /* Red = High urgency */
+    .Medium { background: #fef3c7; color: #f59e0b; }    /* Yellow = Medium urgency */
+    .Low { background: #d1fae5; color: #10b981; }        /* Green = Low urgency */
+    .Pending { background: #f0f2f5; color: #888; }       /* Gray = Not started */
+    .InProgress { background: #dbeafe; color: #3b82f6; } /* Blue = Work in progress */
+    .Done { background: #d1fae5; color: #10b981; }       /* Green = Completed */
+    .admin { background: #ede9fe; color: #7c3aed; }      /* Purple = Admin role */
+    .manager { background: #dbeafe; color: #2563eb; }    /* Blue = Manager role */
+    .member { background: #f0f2f5; color: #888; }        /* Gray = Member role */
+
+    /* Full width — Tasks table poori row mein failti hai */
     .full-width { grid-column: 1 / -1; }
     .chat-hint { font-size: 11px; color: #4f46e5; }
 
+    /* ─── MODAL (POPUP) STYLES ───
+       Pehle hidden — open class lagane par screen ke upar aata hai */
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 100; }
     .modal-overlay.open { display: flex; }
     .modal { background: white; border-radius: 16px; padding: 32px; width: 100%; max-width: 440px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
@@ -70,21 +113,29 @@
     .btn-cancel { flex: 1; padding: 11px; background: #f0f2f5; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
     .btn-save { flex: 1; padding: 11px; background: #1a1a2e; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
 
+    /* ─── CHAT MODAL STYLES ───
+       WhatsApp jaisa chat window — task click karne par khulta hai */
     .chat-modal { background: white; border-radius: 16px; width: 100%; max-width: 520px; max-height: 80vh; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,0.2); overflow: hidden; }
     .chat-header { padding: 20px 24px; background: #1a1a2e; color: white; display: flex; justify-content: space-between; align-items: flex-start; }
     .chat-header h2 { font-size: 16px; margin-bottom: 4px; }
     .chat-header p { font-size: 12px; color: #aaa; }
     .chat-close { background: transparent; border: none; color: white; font-size: 20px; cursor: pointer; padding: 0 4px; }
+
+    /* Messages area — scroll hoti hai */
     .chat-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #f8f9fa; min-height: 300px; }
+
+    /* Chat bubbles — WhatsApp jaisa design */
     .chat-bubble { display: flex; flex-direction: column; max-width: 75%; }
-    .chat-bubble.mine { align-self: flex-end; align-items: flex-end; }
-    .chat-bubble.others { align-self: flex-start; align-items: flex-start; }
+    .chat-bubble.mine { align-self: flex-end; align-items: flex-end; }       /* Meri message = right */
+    .chat-bubble.others { align-self: flex-start; align-items: flex-start; } /* Doosron ki = left */
     .bubble-name { font-size: 11px; color: #888; margin-bottom: 3px; font-weight: 600; }
     .bubble-text { padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
     .chat-bubble.mine .bubble-text { background: #1a1a2e; color: white; border-bottom-right-radius: 3px; }
     .chat-bubble.others .bubble-text { background: white; color: #1a1a1a; border-bottom-left-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
     .bubble-time { font-size: 10px; color: #bbb; margin-top: 3px; }
     .no-comments { text-align: center; color: #bbb; font-size: 13px; margin: auto; padding: 20px; }
+
+    /* Chat input box aur send button */
     .chat-input-area { padding: 16px; border-top: 1px solid #f0f2f5; display: flex; gap: 10px; background: white; }
     .chat-input-area input { flex: 1; padding: 10px 14px; border: 1.5px solid #e0e0e0; border-radius: 8px; font-size: 13px; font-family: 'Segoe UI', sans-serif; outline: none; transition: border-color 0.2s; }
     .chat-input-area input:focus { border-color: #4f46e5; }
@@ -94,38 +145,65 @@
 </head>
 <body>
 
-  <!-- LOGIN PAGE -->
+  <!-- ═══════════════════════════════════════
+       LOGIN PAGE
+       Yeh tab dikhta hai jab user logged out ho
+       Login ke baad yeh hide hota hai aur dashboard dikhta hai
+  ═══════════════════════════════════════ -->
   <div id="loginPage">
     <div class="login-box">
+
+      <!-- Company logo — images folder se load hota hai
+           Logo path: app/images/ccentrik.png -->
       <div style="text-align:center; margin-bottom:10px;">
-        <img src="images/ccentrik.png" alt="Logo" style="height:60px; width:auto; display:inline-block;">
+        <img src="images/ccentrik.png" alt="Ccentrik Logo" style="height:60px; width:auto; display:inline-block;">
       </div>
+
       <h1>Ccentrik Tracker</h1>
       <p>Login to access your dashboard</p>
+
+      <!-- Email input -->
       <div class="form-group">
         <label>Email</label>
         <input type="email" id="loginEmail" placeholder="your@email.com" />
       </div>
+
+      <!-- Password input — Enter dabao ya Login button — doLogin() chalti hai -->
       <div class="form-group">
         <label>Password</label>
         <input type="password" id="loginPassword" placeholder="Enter password" />
       </div>
+
+      <!-- Login button — onclick se doLogin() function call hota hai -->
       <button class="btn-primary" onclick="doLogin()">Login →</button>
+
+      <!-- Error message — galat email/password pe yeh red message dikhta hai -->
       <div class="error-msg" id="loginError">❌ Invalid email or password!</div>
+
       <div class="login-footer">Made by Sachin Chaudhary | Ccentrik Infotech Pvt. Ltd.</div>
     </div>
   </div>
 
-  <!-- DASHBOARD -->
+
+  <!-- ═══════════════════════════════════════
+       DASHBOARD
+       Login ke baad yeh section dikhta hai
+       Isme stats cards, tasks table, users aur teams hain
+  ═══════════════════════════════════════ -->
   <div id="dashboard">
+
+    <!-- Navbar — app name aur logged in user ki details -->
     <div class="navbar">
       <h1>⚡ Ccentrik Tracker</h1>
       <div class="navbar-right">
+        <!-- Login ke baad yahan user ka naam aur role dynamically aata hai -->
         <div class="user-info">Welcome, <span id="loggedUserName"></span> (<span id="loggedUserRole"></span>)</div>
+        <!-- Logout button — doLogout() se user wapas login page par -->
         <button class="logout-btn" onclick="doLogout()">Logout</button>
       </div>
     </div>
 
+    <!-- Stats cards — JavaScript se real-time update hote hain -->
     <div class="stats">
       <div class="stat-card"><div class="num" id="totalTasks">0</div><div class="label">Total Tasks</div></div>
       <div class="stat-card"><div class="num" id="pendingTasks">0</div><div class="label">Pending</div></div>
@@ -135,7 +213,9 @@
 
     <div class="content">
 
-      <!-- Tasks -->
+      <!-- Tasks table — full width mein dikhti hai
+           Har row clickable hai — click karo chat khulti hai
+           Admin ko delete button dikhta hai, members ko nahi -->
       <div class="card full-width">
         <div class="card-header">
           <h2>📋 All Tasks <span style="font-size:12px;color:#888;font-weight:400">(Click on a task to open chat)</span></h2>
@@ -143,11 +223,13 @@
         </div>
         <table>
           <thead><tr><th>Title</th><th>Priority</th><th>Status</th><th>Due Date</th><th>Chat</th><th></th></tr></thead>
+          <!-- tbody mein JavaScript dynamically rows inject karta hai -->
           <tbody id="tasksList"></tbody>
         </table>
       </div>
 
-      <!-- Users -->
+      <!-- Users table — naam, email, role dikhata hai
+           Admin delete kar sakta hai -->
       <div class="card">
         <div class="card-header">
           <h2>👥 Team Members</h2>
@@ -159,7 +241,8 @@
         </table>
       </div>
 
-      <!-- Teams -->
+      <!-- Teams table — teams ka naam dikhata hai
+           Admin nai team bana sakta hai aur delete kar sakta hai -->
       <div class="card">
         <div class="card-header">
           <h2>🏢 Teams</h2>
@@ -174,17 +257,27 @@
     </div>
   </div>
 
-  <!-- CHAT MODAL -->
+
+  <!-- ═══════════════════════════════════════
+       CHAT MODAL
+       Task pe click karne par yeh popup khulta hai
+       WhatsApp jaisa bubble chat system
+       Member comment kar sakta hai — Admin reply kar sakta hai
+  ═══════════════════════════════════════ -->
   <div class="modal-overlay" id="chatModal">
     <div class="chat-modal">
+      <!-- Chat header mein task ka title aur description dikhta hai -->
       <div class="chat-header">
         <div>
           <h2 id="chatTaskTitle">Task Title</h2>
           <p id="chatTaskDesc">Description</p>
         </div>
+        <!-- X button se chat band hoti hai -->
         <button class="chat-close" onclick="closeChatModal()">✕</button>
       </div>
+      <!-- JavaScript yahan dynamically chat bubbles inject karta hai -->
       <div class="chat-messages" id="chatMessages"></div>
+      <!-- Naya message likhne ka area — Enter ya Send button -->
       <div class="chat-input-area">
         <input type="text" id="chatInput" placeholder="Type your message..." />
         <button class="chat-send-btn" onclick="sendComment()">Send</button>
@@ -192,7 +285,12 @@
     </div>
   </div>
 
-  <!-- NEW TASK MODAL -->
+
+  <!-- ═══════════════════════════════════════
+       NEW TASK MODAL
+       "+ New Task" click karne par khulta hai
+       Admin/Manager kisi bhi member ko task assign kar sakta hai
+  ═══════════════════════════════════════ -->
   <div class="modal-overlay" id="taskModal">
     <div class="modal">
       <h2>📋 Create New Task</h2>
@@ -200,6 +298,7 @@
       <div class="form-group"><label>Description</label><input type="text" id="taskDesc" placeholder="Enter description" /></div>
       <div class="form-group">
         <label>Priority</label>
+        <!-- Priority dropdown — High, Medium, Low -->
         <select id="taskPriority">
           <option value="High">🔴 High</option>
           <option value="Medium">🟡 Medium</option>
@@ -207,7 +306,11 @@
         </select>
       </div>
       <div class="form-group"><label>Due Date</label><input type="date" id="taskDueDate" /></div>
-      <div class="form-group"><label>Assign To</label><select id="taskAssignTo"></select></div>
+      <div class="form-group">
+        <label>Assign To</label>
+        <!-- Yeh dropdown JavaScript se dynamically users se fill hota hai -->
+        <select id="taskAssignTo"></select>
+      </div>
       <div class="modal-footer">
         <button class="btn-cancel" onclick="closeTaskModal()">Cancel</button>
         <button class="btn-save" onclick="createTask()">Create Task</button>
@@ -215,7 +318,12 @@
     </div>
   </div>
 
-  <!-- NEW USER MODAL -->
+
+  <!-- ═══════════════════════════════════════
+       NEW USER MODAL
+       "+ New User" click karne par khulta hai
+       Admin naya user add kar sakta hai — role bhi set kar sakta hai
+  ═══════════════════════════════════════ -->
   <div class="modal-overlay" id="userModal">
     <div class="modal">
       <h2>👤 Add New User</h2>
@@ -224,6 +332,7 @@
       <div class="form-group"><label>Password</label><input type="password" id="newUserPassword" placeholder="Enter password" /></div>
       <div class="form-group">
         <label>Role</label>
+        <!-- Role dropdown — member, manager, admin -->
         <select id="newUserRole">
           <option value="member">Member</option>
           <option value="manager">Manager</option>
@@ -237,7 +346,12 @@
     </div>
   </div>
 
-  <!-- NEW TEAM MODAL -->
+
+  <!-- ═══════════════════════════════════════
+       NEW TEAM MODAL
+       "+ New Team" click karne par khulta hai
+       Admin nai team create kar sakta hai
+  ═══════════════════════════════════════ -->
   <div class="modal-overlay" id="teamModal">
     <div class="modal">
       <h2>🏢 Add New Team</h2>
@@ -249,58 +363,87 @@
     </div>
   </div>
 
+
   <script>
+    // ─── GLOBAL VARIABLES ───
+    // BASE = OData API ka base URL — SAP CAP ne automatically banaya
     const BASE = '/odata/v4/ccentrik';
+
+    // currentUser = jo abhi logged in hai uska data store hota hai
     let currentUser = null;
+
+    // allUsers = saare users ki list — chat mein naam dikhane ke liye use hoti hai
     let allUsers = [];
+
+    // currentTaskID = abhi kaunsa task ki chat khuli hai
     let currentTaskID = null;
 
-    // ─── LOGIN ───
+
+    // ─── LOGIN FUNCTION ───
+    // Jab user Login button dabata hai yeh function chalta hai
+    // OData API se email aur password match karta hai
     async function doLogin() {
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPassword').value.trim();
       const errorEl = document.getElementById('loginError');
 
+      // OData $filter se email aur password dono ek saath check karo
+      // Agar match hoga toh user ka data milega, nahi toh empty array
       const res = await fetch(`${BASE}/Users?$filter=email eq '${email}' and password eq '${password}'`);
       const data = await res.json();
 
+      // Agar koi user nahi mila — galat credentials
       if (!data.value || data.value.length === 0) {
-        errorEl.style.display = 'block';
+        errorEl.style.display = 'block'; // Error message dikhao
         return;
       }
 
+      // Login success! — user ka data save karo aur dashboard dikhao
       const user = data.value[0];
       currentUser = user;
       errorEl.style.display = 'none';
-      document.getElementById('loginPage').style.display = 'none';
-      document.getElementById('dashboard').style.display = 'block';
-      document.getElementById('loggedUserName').textContent = user.name;
-      document.getElementById('loggedUserRole').textContent = user.role;
-      loadAll();
+      document.getElementById('loginPage').style.display = 'none';   // Login page chhupao
+      document.getElementById('dashboard').style.display = 'block';  // Dashboard dikhao
+      document.getElementById('loggedUserName').textContent = user.name;  // Naam dikhao navbar mein
+      document.getElementById('loggedUserRole').textContent = user.role;  // Role dikhao navbar mein
+      loadAll(); // Saara data load karo
     }
 
+    // Enter key dabane par bhi login ho — user experience better hoga
     document.getElementById('loginPassword').addEventListener('keypress', e => {
       if (e.key === 'Enter') doLogin();
     });
 
-    // ─── LOGOUT ───
+
+    // ─── LOGOUT FUNCTION ───
+    // User ka data clear karo aur wapas login page par bhejo
     function doLogout() {
       currentUser = null;
-      document.getElementById('loginPage').style.display = 'flex';
-      document.getElementById('dashboard').style.display = 'none';
-      document.getElementById('loginEmail').value = '';
+      document.getElementById('loginPage').style.display = 'flex';   // Login page wapas dikhao
+      document.getElementById('dashboard').style.display = 'none';   // Dashboard chhupao
+      document.getElementById('loginEmail').value = '';               // Fields khali karo
       document.getElementById('loginPassword').value = '';
     }
 
+
+    // ─── LOAD ALL DATA ───
+    // Login hone ke baad yeh function teeno cheezein ek saath load karta hai
     function loadAll() {
-      loadTasks();
-      loadUsers();
-      loadTeams();
+      loadTasks();  // Tasks table
+      loadUsers();  // Users table
+      loadTeams();  // Teams table
     }
 
-    // ─── TASKS ───
+
+    // ─── LOAD TASKS ───
+    // Server se tasks fetch karo aur table mein dikhao
+    // Role-based visibility:
+    // Admin/Manager = saare tasks dikhenge
+    // Member = sirf apne assigned tasks dikhenge
     async function loadTasks() {
       let url = `${BASE}/Tasks`;
+
+      // Agar member hai toh OData filter se sirf uske tasks maango
       if (currentUser.role === 'member') {
         url = `${BASE}/Tasks?$filter=assignedTo_ID eq ${currentUser.ID}`;
       }
@@ -309,6 +452,7 @@
       const data = await res.json();
       const tasks = data.value;
 
+      // Stats cards update karo — filter se count nikalo
       document.getElementById('totalTasks').textContent = tasks.length;
       document.getElementById('pendingTasks').textContent = tasks.filter(t => t.status === 'Pending').length;
       document.getElementById('inProgressTasks').textContent = tasks.filter(t => t.status === 'InProgress').length;
@@ -317,11 +461,13 @@
       const tbody = document.getElementById('tasksList');
       tbody.innerHTML = '';
 
+      // Agar koi task nahi hai
       if (tasks.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#888;padding:20px">No tasks assigned yet!</td></tr>`;
         return;
       }
 
+      // Har task ke liye ek table row banao
       tasks.forEach(task => {
         tbody.innerHTML += `
           <tr class="task-row" onclick="openChatModal(${task.ID}, '${task.title}', '${task.description || ''}')">
@@ -330,29 +476,36 @@
             <td><span class="badge ${task.status}">${task.status}</span></td>
             <td>${task.dueDate || '-'}</td>
             <td><span class="chat-hint">💬 Chat</span></td>
+            <!-- Admin ko delete button dikhao, doosron ko nahi -->
             <td>${currentUser.role === 'admin' ? `<button onclick="deleteTask(event,${task.ID})" style="background:#fee2e2;color:#ef4444;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">🗑</button>` : ''}</td>
           </tr>`;
       });
     }
 
-    // ─── USERS ───
+
+    // ─── LOAD USERS ───
+    // Server se saare users fetch karo aur table mein dikhao
+    // Task modal ke "Assign To" dropdown bhi yahan fill hota hai
     async function loadUsers() {
       const res = await fetch(`${BASE}/Users`);
       const data = await res.json();
-      allUsers = data.value;
+      allUsers = data.value; // Global variable mein save karo — chat mein naam dhundne ke liye
 
       const tbody = document.getElementById('usersList');
       tbody.innerHTML = '';
+
       allUsers.forEach(user => {
         tbody.innerHTML += `
           <tr>
             <td>${user.name}</td>
             <td>${user.email}</td>
             <td><span class="badge ${user.role}">${user.role}</span></td>
+            <!-- Admin ko delete button dikhao -->
             <td>${currentUser.role === 'admin' ? `<button onclick="deleteUser(event,${user.ID})" style="background:#fee2e2;color:#ef4444;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">🗑</button>` : ''}</td>
           </tr>`;
       });
 
+      // Task modal ke "Assign To" dropdown mein saare users add karo
       const select = document.getElementById('taskAssignTo');
       select.innerHTML = '';
       allUsers.forEach(user => {
@@ -360,35 +513,48 @@
       });
     }
 
-    // ─── TEAMS ───
+
+    // ─── LOAD TEAMS ───
+    // Server se saari teams fetch karo aur table mein dikhao
     async function loadTeams() {
       const res = await fetch(`${BASE}/Teams`);
       const data = await res.json();
       const tbody = document.getElementById('teamsList');
       tbody.innerHTML = '';
+
       data.value.forEach(team => {
         tbody.innerHTML += `
           <tr>
             <td>${team.name}</td>
+            <!-- Admin ko delete button dikhao -->
             <td>${currentUser.role === 'admin' ? `<button onclick="deleteTeam(event,${team.ID})" style="background:#fee2e2;color:#ef4444;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">🗑</button>` : ''}</td>
           </tr>`;
       });
     }
 
-    // ─── CHAT ───
+
+    // ─── CHAT MODAL ───
+    // Task pe click karne par yeh function chalta hai
+    // Task ka title, description header mein dikhata hai
+    // Phir us task ke saare comments load karta hai
     async function openChatModal(taskID, title, desc) {
-      currentTaskID = taskID;
+      currentTaskID = taskID; // Current task ID save karo
       document.getElementById('chatTaskTitle').textContent = title;
       document.getElementById('chatTaskDesc').textContent = desc || 'No description';
-      document.getElementById('chatModal').classList.add('open');
-      await loadComments();
+      document.getElementById('chatModal').classList.add('open'); // Modal dikhao
+      await loadComments(); // Comments load karo
     }
 
+    // Chat modal band karo
     function closeChatModal() {
       document.getElementById('chatModal').classList.remove('open');
       currentTaskID = null;
     }
 
+    // ─── LOAD COMMENTS ───
+    // Current task ke saare comments server se fetch karo
+    // OData filter se sirf is task ke comments maango
+    // ID ke order mein — purane pehle, naye baad mein
     async function loadComments() {
       const res = await fetch(`${BASE}/Comments?$filter=task_ID eq ${currentTaskID}&$orderby=ID asc`);
       const data = await res.json();
@@ -396,37 +562,48 @@
       const messagesDiv = document.getElementById('chatMessages');
       messagesDiv.innerHTML = '';
 
+      // Koi comment nahi hai toh yeh message dikhao
       if (comments.length === 0) {
         messagesDiv.innerHTML = '<div class="no-comments">No messages yet. Start the conversation! 💬</div>';
         return;
       }
 
+      // Har comment ke liye chat bubble banao
       comments.forEach(comment => {
+        // allUsers array se comment karne wale ka naam dhundo
         const user = allUsers.find(u => u.ID === comment.user_ID);
         const userName = user ? user.name : 'Unknown';
         const userRole = user ? user.role : '';
+
+        // Meri message = right side (mine), doosron ki = left side (others)
         const isMine = comment.user_ID === currentUser.ID;
 
         messagesDiv.innerHTML += `
           <div class="chat-bubble ${isMine ? 'mine' : 'others'}">
+            <!-- Naam ke saath role icon — Admin ke liye 👑, Manager ke liye ⭐ -->
             <div class="bubble-name">${userName} ${userRole === 'admin' ? '👑' : userRole === 'manager' ? '⭐' : ''}</div>
             <div class="bubble-text">${comment.message}</div>
             <div class="bubble-time">${comment.createdAt}</div>
           </div>`;
       });
 
+      // Scroll to bottom — latest message dikhao automatically
       messagesDiv.scrollTop = messagesDiv.scrollHeight;
     }
 
+    // ─── SEND COMMENT ───
+    // Naya comment POST request se server mein save karo
     async function sendComment() {
       const input = document.getElementById('chatInput');
       const message = input.value.trim();
-      if (!message) return;
+      if (!message) return; // Khali message mat bhejo
 
+      // Naya unique ID generate karo — existing comments + 1
       const res = await fetch(`${BASE}/Comments`);
       const data = await res.json();
       const newID = data.value.length + 1;
 
+      // Current date aur time manually format karo
       const now = new Date();
       const createdAt = now.getFullYear() + '-' +
         String(now.getMonth()+1).padStart(2,'0') + '-' +
@@ -434,24 +611,34 @@
         String(now.getHours()).padStart(2,'0') + ':' +
         String(now.getMinutes()).padStart(2,'0');
 
+      // POST request — naya comment database mein save karo
       await fetch(`${BASE}/Comments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ID: newID, message, createdAt, task_ID: currentTaskID, user_ID: currentUser.ID })
+        body: JSON.stringify({
+          ID: newID,
+          message,
+          createdAt,
+          task_ID: currentTaskID, // Kaunse task ka comment hai
+          user_ID: currentUser.ID // Kisne likha
+        })
       });
 
-      input.value = '';
-      await loadComments();
+      input.value = '';       // Input box khali karo
+      await loadComments();   // Updated comments reload karo
     }
 
+    // Enter key se comment send ho — user experience better hoga
     document.getElementById('chatInput').addEventListener('keypress', e => {
       if (e.key === 'Enter') sendComment();
     });
 
-    // ─── TASK MODAL ───
+
+    // ─── TASK MODAL FUNCTIONS ───
     function openTaskModal() { document.getElementById('taskModal').classList.add('open'); }
     function closeTaskModal() { document.getElementById('taskModal').classList.remove('open'); }
 
+    // Naya task create karo aur database mein save karo
     async function createTask() {
       const title = document.getElementById('taskTitle').value.trim();
       const description = document.getElementById('taskDesc').value.trim();
@@ -461,24 +648,38 @@
 
       if (!title) return alert('Title is required!');
 
+      // Naya unique ID generate karo
       const res = await fetch(`${BASE}/Tasks`);
       const data = await res.json();
       const newID = data.value.length + 1;
 
+      // POST request — naya task database mein save karo
       await fetch(`${BASE}/Tasks`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ID: newID, title, description, priority, status: 'Pending', dueDate: dueDate || null, assignedTo_ID: assignedTo, assignedBy_ID: currentUser.ID, team_ID: 1 })
+        body: JSON.stringify({
+          ID: newID,
+          title,
+          description,
+          priority,
+          status: 'Pending',      // Default status = Pending
+          dueDate: dueDate || null,
+          assignedTo_ID: assignedTo,         // Kisko assign kiya
+          assignedBy_ID: currentUser.ID,     // Kisne assign kiya
+          team_ID: 1
+        })
       });
 
       closeTaskModal();
-      loadTasks();
+      loadTasks(); // Table refresh karo
     }
 
-    // ─── USER MODAL ───
+
+    // ─── USER MODAL FUNCTIONS ───
     function openUserModal() { document.getElementById('userModal').classList.add('open'); }
     function closeUserModal() { document.getElementById('userModal').classList.remove('open'); }
 
+    // Naya user create karo aur database mein save karo
     async function createUser() {
       const name = document.getElementById('newUserName').value.trim();
       const email = document.getElementById('newUserEmail').value.trim();
@@ -501,10 +702,12 @@
       loadUsers();
     }
 
-    // ─── TEAM MODAL ───
+
+    // ─── TEAM MODAL FUNCTIONS ───
     function openTeamModal() { document.getElementById('teamModal').classList.add('open'); }
     function closeTeamModal() { document.getElementById('teamModal').classList.remove('open'); }
 
+    // Naya team create karo aur database mein save karo
     async function createTeam() {
       const name = document.getElementById('newTeamName').value.trim();
       if (!name) return alert('Team name is required!');
@@ -516,34 +719,50 @@
       await fetch(`${BASE}/Teams`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ID: newID, name, manager_ID: currentUser.ID })
+        body: JSON.stringify({
+          ID: newID,
+          name,
+          manager_ID: currentUser.ID // Jo abhi logged in hai woh manager hoga
+        })
       });
 
       closeTeamModal();
       loadTeams();
     }
 
+
     // ─── DELETE TASK ───
+    // Admin task delete kar sakta hai
+    // event.stopPropagation() — delete click hone par chat modal na khule
     async function deleteTask(event, taskID) {
-      event.stopPropagation();
+      event.stopPropagation(); // Row ka onclick trigger mat hone do
       if (!confirm('Are you sure you want to delete this task?')) return;
+
+      // DELETE request — server se task permanently delete karo
       await fetch(`${BASE}/Tasks(${taskID})`, { method: 'DELETE' });
-      loadTasks();
+      loadTasks(); // Table refresh karo
     }
 
+
     // ─── DELETE USER ───
+    // Admin user delete kar sakta hai — but khud ko nahi!
     async function deleteUser(event, userID) {
       event.stopPropagation();
+      // Safety check — admin khud ko delete na kar sake
       if (userID === currentUser.ID) { alert('You cannot delete yourself!'); return; }
       if (!confirm('Are you sure you want to delete this user?')) return;
+
       await fetch(`${BASE}/Users(${userID})`, { method: 'DELETE' });
       loadUsers();
     }
 
+
     // ─── DELETE TEAM ───
+    // Admin team delete kar sakta hai
     async function deleteTeam(event, teamID) {
       event.stopPropagation();
       if (!confirm('Are you sure you want to delete this team?')) return;
+
       await fetch(`${BASE}/Teams(${teamID})`, { method: 'DELETE' });
       loadTeams();
     }
