@@ -1,0 +1,18 @@
+_schema-version: '3.1'
+ID: ccentrik-tracker
+version: 1.0.0
+description: Ccentrik Task Tracker by Sachin Chaudhary
+
+modules:
+  - name: ccentrik-tracker-srv
+    type: nodejs
+    path: .
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 256M
+    properties:
+      NODE_ENV: production
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: '${default-url}'
