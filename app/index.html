@@ -5,169 +5,47 @@
   <title>Ccentrik Tracker</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; color: #1a1a1a; }
 
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background: #f0f2f5;
-      color: #1a1a1a;
-    }
-
-    /* ─── LOGIN PAGE ─── */
-    #loginPage {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #1a1a2e;
-    }
-
-    .login-box {
-      background: white;
-      border-radius: 16px;
-      padding: 40px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    }
-
+    #loginPage { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #1a1a2e; }
+    .login-box { background: white; border-radius: 16px; padding: 40px; width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
     .login-box h1 { font-size: 24px; margin-bottom: 4px; color: #1a1a2e; }
     .login-box p { font-size: 13px; color: #888; margin-bottom: 28px; }
-
     .form-group { margin-bottom: 16px; }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #444;
-    }
-
-    .form-group input, .form-group select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid #e0e0e0;
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: 'Segoe UI', sans-serif;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #444; }
+    .form-group input, .form-group select { width: 100%; padding: 12px 14px; border: 1.5px solid #e0e0e0; border-radius: 8px; font-size: 14px; font-family: 'Segoe UI', sans-serif; outline: none; transition: border-color 0.2s; }
     .form-group input:focus, .form-group select:focus { border-color: #4f46e5; }
-
-    .btn-primary {
-      width: 100%;
-      padding: 13px;
-      background: #1a1a2e;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 8px;
-      transition: background 0.2s;
-    }
-
+    .btn-primary { width: 100%; padding: 13px; background: #1a1a2e; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
     .btn-primary:hover { background: #2d2d4e; }
-
-    .error-msg {
-      color: #ef4444;
-      font-size: 13px;
-      margin-top: 12px;
-      text-align: center;
-      display: none;
-    }
-
+    .error-msg { color: #ef4444; font-size: 13px; margin-top: 12px; text-align: center; display: none; }
     .login-footer { text-align: center; margin-top: 20px; font-size: 12px; color: #aaa; }
 
-    /* ─── DASHBOARD ─── */
     #dashboard { display: none; }
-
-    .navbar {
-      background: #1a1a2e;
-      color: white;
-      padding: 16px 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
+    .navbar { background: #1a1a2e; color: white; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; }
     .navbar h1 { font-size: 20px; letter-spacing: 1px; }
     .navbar-right { display: flex; align-items: center; gap: 16px; }
     .user-info { font-size: 13px; color: #aaa; }
     .user-info span { color: white; font-weight: 600; }
-
-    .logout-btn {
-      background: #ef4444;
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      cursor: pointer;
-    }
+    .logout-btn { background: #ef4444; color: white; border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; cursor: pointer; }
 
     .stats { display: flex; gap: 20px; padding: 24px 32px; }
-
-    .stat-card {
-      background: white;
-      border-radius: 12px;
-      padding: 20px 28px;
-      flex: 1;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-      border-left: 4px solid #4f46e5;
-    }
-
+    .stat-card { background: white; border-radius: 12px; padding: 20px 28px; flex: 1; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 4px solid #4f46e5; }
     .stat-card:nth-child(2) { border-left-color: #10b981; }
     .stat-card:nth-child(3) { border-left-color: #f59e0b; }
     .stat-card:nth-child(4) { border-left-color: #ef4444; }
-
     .stat-card .num { font-size: 32px; font-weight: 700; }
     .stat-card .label { font-size: 13px; color: #888; margin-top: 4px; }
 
-    .content {
-      padding: 0 32px 32px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 12px;
-      padding: 24px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid #f0f2f5;
-      padding-bottom: 10px;
-      margin-bottom: 16px;
-    }
-
+    .content { padding: 0 32px 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f0f2f5; padding-bottom: 10px; margin-bottom: 16px; }
     .card-header h2 { font-size: 16px; color: #1a1a2e; }
-
-    .btn-add {
-      background: #4f46e5;
-      color: white;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 12px;
-      cursor: pointer;
-    }
+    .btn-add { background: #4f46e5; color: white; border: none; padding: 7px 14px; border-radius: 8px; font-size: 12px; cursor: pointer; }
 
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th { text-align: left; padding: 8px; color: #888; font-weight: 600; border-bottom: 1px solid #f0f2f5; }
     td { padding: 10px 8px; border-bottom: 1px solid #f9f9f9; }
     tr:last-child td { border-bottom: none; }
-
-    /* Clickable task row */
     .task-row { cursor: pointer; transition: background 0.15s; }
     .task-row:hover { background: #f0f2f5; }
 
@@ -181,269 +59,78 @@
     .admin { background: #ede9fe; color: #7c3aed; }
     .manager { background: #dbeafe; color: #2563eb; }
     .member { background: #f0f2f5; color: #888; }
-
     .full-width { grid-column: 1 / -1; }
+    .chat-hint { font-size: 11px; color: #4f46e5; }
 
-    /* ─── MODAL ─── */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-    }
-
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 100; }
     .modal-overlay.open { display: flex; }
-
-    .modal {
-      background: white;
-      border-radius: 16px;
-      padding: 32px;
-      width: 100%;
-      max-width: 440px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-    }
-
+    .modal { background: white; border-radius: 16px; padding: 32px; width: 100%; max-width: 440px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
     .modal h2 { font-size: 18px; margin-bottom: 20px; color: #1a1a2e; }
-
     .modal-footer { display: flex; gap: 10px; margin-top: 20px; }
+    .btn-cancel { flex: 1; padding: 11px; background: #f0f2f5; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; }
+    .btn-save { flex: 1; padding: 11px; background: #1a1a2e; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
 
-    .btn-cancel {
-      flex: 1;
-      padding: 11px;
-      background: #f0f2f5;
-      border: none;
-      border-radius: 8px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .btn-save {
-      flex: 1;
-      padding: 11px;
-      background: #1a1a2e;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* ─── CHAT MODAL ─── */
-    .chat-modal {
-      background: white;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 520px;
-      max-height: 80vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
-      overflow: hidden;
-    }
-
-    .chat-header {
-      padding: 20px 24px;
-      background: #1a1a2e;
-      color: white;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-
+    .chat-modal { background: white; border-radius: 16px; width: 100%; max-width: 520px; max-height: 80vh; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,0.2); overflow: hidden; }
+    .chat-header { padding: 20px 24px; background: #1a1a2e; color: white; display: flex; justify-content: space-between; align-items: flex-start; }
     .chat-header h2 { font-size: 16px; margin-bottom: 4px; }
     .chat-header p { font-size: 12px; color: #aaa; }
-
-    .chat-close {
-      background: transparent;
-      border: none;
-      color: white;
-      font-size: 20px;
-      cursor: pointer;
-      padding: 0 4px;
-    }
-
-    /* Chat messages area */
-    .chat-messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      background: #f8f9fa;
-      min-height: 300px;
-    }
-
-    .chat-bubble {
-      display: flex;
-      flex-direction: column;
-      max-width: 75%;
-    }
-
-    /* My messages — right side */
-    .chat-bubble.mine {
-      align-self: flex-end;
-      align-items: flex-end;
-    }
-
-    /* Others messages — left side */
-    .chat-bubble.others {
-      align-self: flex-start;
-      align-items: flex-start;
-    }
-
-    .bubble-name {
-      font-size: 11px;
-      color: #888;
-      margin-bottom: 3px;
-      font-weight: 600;
-    }
-
-    .bubble-text {
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    /* My message — dark color */
-    .chat-bubble.mine .bubble-text {
-      background: #1a1a2e;
-      color: white;
-      border-bottom-right-radius: 3px;
-    }
-
-    /* Others message — white */
-    .chat-bubble.others .bubble-text {
-      background: white;
-      color: #1a1a1a;
-      border-bottom-left-radius: 3px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-    }
-
-    .bubble-time {
-      font-size: 10px;
-      color: #bbb;
-      margin-top: 3px;
-    }
-
-    /* No comments state */
-    .no-comments {
-      text-align: center;
-      color: #bbb;
-      font-size: 13px;
-      margin: auto;
-      padding: 20px;
-    }
-
-    /* Chat input area */
-    .chat-input-area {
-      padding: 16px;
-      border-top: 1px solid #f0f2f5;
-      display: flex;
-      gap: 10px;
-      background: white;
-    }
-
-    .chat-input-area input {
-      flex: 1;
-      padding: 10px 14px;
-      border: 1.5px solid #e0e0e0;
-      border-radius: 8px;
-      font-size: 13px;
-      font-family: 'Segoe UI', sans-serif;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
+    .chat-close { background: transparent; border: none; color: white; font-size: 20px; cursor: pointer; padding: 0 4px; }
+    .chat-messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #f8f9fa; min-height: 300px; }
+    .chat-bubble { display: flex; flex-direction: column; max-width: 75%; }
+    .chat-bubble.mine { align-self: flex-end; align-items: flex-end; }
+    .chat-bubble.others { align-self: flex-start; align-items: flex-start; }
+    .bubble-name { font-size: 11px; color: #888; margin-bottom: 3px; font-weight: 600; }
+    .bubble-text { padding: 10px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
+    .chat-bubble.mine .bubble-text { background: #1a1a2e; color: white; border-bottom-right-radius: 3px; }
+    .chat-bubble.others .bubble-text { background: white; color: #1a1a1a; border-bottom-left-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .bubble-time { font-size: 10px; color: #bbb; margin-top: 3px; }
+    .no-comments { text-align: center; color: #bbb; font-size: 13px; margin: auto; padding: 20px; }
+    .chat-input-area { padding: 16px; border-top: 1px solid #f0f2f5; display: flex; gap: 10px; background: white; }
+    .chat-input-area input { flex: 1; padding: 10px 14px; border: 1.5px solid #e0e0e0; border-radius: 8px; font-size: 13px; font-family: 'Segoe UI', sans-serif; outline: none; transition: border-color 0.2s; }
     .chat-input-area input:focus { border-color: #4f46e5; }
-
-    .chat-send-btn {
-      padding: 10px 18px;
-      background: #4f46e5;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
+    .chat-send-btn { padding: 10px 18px; background: #4f46e5; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .chat-send-btn:hover { background: #3730a3; }
-
-    /* Chat hint in task table */
-    .chat-hint {
-      font-size: 11px;
-      color: #4f46e5;
-    }
   </style>
 </head>
 <body>
 
-  <!-- ─── LOGIN PAGE ─── -->
+  <!-- LOGIN PAGE -->
   <div id="loginPage">
     <div class="login-box">
-    <div style="text-align: center; margin-bottom: 10px;">
-        <img src="images/ccentrik.png" alt="Company Logo" style="height: 60px; width: auto; display: inline-block;">
-    </div>
-    
-    <h1>Ccentrik Tracker</h1>
-    <p>Login to access your dashboard</p>
+      <div style="text-align:center; margin-bottom:10px;">
+        <img src="images/ccentrik.png" alt="Logo" style="height:60px; width:auto; display:inline-block;">
+      </div>
+      <h1>Ccentrik Tracker</h1>
+      <p>Login to access your dashboard</p>
       <div class="form-group">
         <label>Email</label>
         <input type="email" id="loginEmail" placeholder="your@email.com" />
       </div>
-
       <div class="form-group">
         <label>Password</label>
         <input type="password" id="loginPassword" placeholder="Enter password" />
       </div>
-
       <button class="btn-primary" onclick="doLogin()">Login →</button>
       <div class="error-msg" id="loginError">❌ Invalid email or password!</div>
-
-      <div class="login-footer">
-        Made by Sachin Chaudhary | Ccentrik Infotech Pvt. Ltd.
-      </div>
+      <div class="login-footer">Made by Sachin Chaudhary | Ccentrik Infotech Pvt. Ltd.</div>
     </div>
   </div>
 
-  <!-- ─── DASHBOARD ─── -->
+  <!-- DASHBOARD -->
   <div id="dashboard">
-
     <div class="navbar">
-      <h1> Ccentrik Tracker</h1>
+      <h1>⚡ Ccentrik Tracker</h1>
       <div class="navbar-right">
-        <div class="user-info">
-          Welcome, <span id="loggedUserName"></span>
-          (<span id="loggedUserRole"></span>)
-        </div>
+        <div class="user-info">Welcome, <span id="loggedUserName"></span> (<span id="loggedUserRole"></span>)</div>
         <button class="logout-btn" onclick="doLogout()">Logout</button>
       </div>
     </div>
 
     <div class="stats">
-      <div class="stat-card">
-        <div class="num" id="totalTasks">0</div>
-        <div class="label">Total Tasks</div>
-      </div>
-      <div class="stat-card">
-        <div class="num" id="pendingTasks">0</div>
-        <div class="label">Pending</div>
-      </div>
-      <div class="stat-card">
-        <div class="num" id="inProgressTasks">0</div>
-        <div class="label">In Progress</div>
-      </div>
-      <div class="stat-card">
-        <div class="num" id="doneTasks">0</div>
-        <div class="label">Done</div>
-      </div>
+      <div class="stat-card"><div class="num" id="totalTasks">0</div><div class="label">Total Tasks</div></div>
+      <div class="stat-card"><div class="num" id="pendingTasks">0</div><div class="label">Pending</div></div>
+      <div class="stat-card"><div class="num" id="inProgressTasks">0</div><div class="label">In Progress</div></div>
+      <div class="stat-card"><div class="num" id="doneTasks">0</div><div class="label">Done</div></div>
     </div>
 
     <div class="content">
@@ -451,20 +138,11 @@
       <!-- Tasks -->
       <div class="card full-width">
         <div class="card-header">
-          <h2>📋 All Tasks <span style="font-size:12px; color:#888; font-weight:400">(Click on a task to open chat)</span></h2>
+          <h2>📋 All Tasks <span style="font-size:12px;color:#888;font-weight:400">(Click on a task to open chat)</span></h2>
           <button class="btn-add" onclick="openTaskModal()">+ New Task</button>
         </div>
         <table>
-          <thead>
-            <tr>
-              <th>Title</th>
-              <th>Priority</th>
-              <th>Status</th>
-              <th>Due Date</th>
-              <th>Chat</th>
-              <th></th>
-            </tr>
-          </thead>
+          <thead><tr><th>Title</th><th>Priority</th><th>Status</th><th>Due Date</th><th>Chat</th><th></th></tr></thead>
           <tbody id="tasksList"></tbody>
         </table>
       </div>
@@ -476,13 +154,7 @@
           <button class="btn-add" onclick="openUserModal()">+ New User</button>
         </div>
         <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Role</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead>
           <tbody id="usersList"></tbody>
         </table>
       </div>
@@ -491,11 +163,10 @@
       <div class="card">
         <div class="card-header">
           <h2>🏢 Teams</h2>
+          <button class="btn-add" onclick="openTeamModal()">+ New Team</button>
         </div>
         <table>
-          <thead>
-            <tr><th>Team Name</th></tr>
-          </thead>
+          <thead><tr><th>Team Name</th><th></th></tr></thead>
           <tbody id="teamsList"></tbody>
         </table>
       </div>
@@ -503,7 +174,7 @@
     </div>
   </div>
 
-  <!-- ─── CHAT MODAL ─── -->
+  <!-- CHAT MODAL -->
   <div class="modal-overlay" id="chatModal">
     <div class="chat-modal">
       <div class="chat-header">
@@ -513,11 +184,7 @@
         </div>
         <button class="chat-close" onclick="closeChatModal()">✕</button>
       </div>
-
-      <!-- Messages area -->
       <div class="chat-messages" id="chatMessages"></div>
-
-      <!-- Input area -->
       <div class="chat-input-area">
         <input type="text" id="chatInput" placeholder="Type your message..." />
         <button class="chat-send-btn" onclick="sendComment()">Send</button>
@@ -525,21 +192,12 @@
     </div>
   </div>
 
-  <!-- ─── NEW TASK MODAL ─── -->
+  <!-- NEW TASK MODAL -->
   <div class="modal-overlay" id="taskModal">
     <div class="modal">
       <h2>📋 Create New Task</h2>
-
-      <div class="form-group">
-        <label>Task Title</label>
-        <input type="text" id="taskTitle" placeholder="Enter task title" />
-      </div>
-
-      <div class="form-group">
-        <label>Description</label>
-        <input type="text" id="taskDesc" placeholder="Enter description" />
-      </div>
-
+      <div class="form-group"><label>Task Title</label><input type="text" id="taskTitle" placeholder="Enter task title" /></div>
+      <div class="form-group"><label>Description</label><input type="text" id="taskDesc" placeholder="Enter description" /></div>
       <div class="form-group">
         <label>Priority</label>
         <select id="taskPriority">
@@ -548,17 +206,8 @@
           <option value="Low">🟢 Low</option>
         </select>
       </div>
-
-      <div class="form-group">
-        <label>Due Date</label>
-        <input type="date" id="taskDueDate" />
-      </div>
-
-      <div class="form-group">
-        <label>Assign To</label>
-        <select id="taskAssignTo"></select>
-      </div>
-
+      <div class="form-group"><label>Due Date</label><input type="date" id="taskDueDate" /></div>
+      <div class="form-group"><label>Assign To</label><select id="taskAssignTo"></select></div>
       <div class="modal-footer">
         <button class="btn-cancel" onclick="closeTaskModal()">Cancel</button>
         <button class="btn-save" onclick="createTask()">Create Task</button>
@@ -566,26 +215,13 @@
     </div>
   </div>
 
-  <!-- ─── NEW USER MODAL ─── -->
+  <!-- NEW USER MODAL -->
   <div class="modal-overlay" id="userModal">
     <div class="modal">
       <h2>👤 Add New User</h2>
-
-      <div class="form-group">
-        <label>Full Name</label>
-        <input type="text" id="newUserName" placeholder="Enter full name" />
-      </div>
-
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" id="newUserEmail" placeholder="Enter email" />
-      </div>
-
-      <div class="form-group">
-        <label>Password</label>
-        <input type="password" id="newUserPassword" placeholder="Enter password" />
-      </div>
-
+      <div class="form-group"><label>Full Name</label><input type="text" id="newUserName" placeholder="Enter full name" /></div>
+      <div class="form-group"><label>Email</label><input type="email" id="newUserEmail" placeholder="Enter email" /></div>
+      <div class="form-group"><label>Password</label><input type="password" id="newUserPassword" placeholder="Enter password" /></div>
       <div class="form-group">
         <label>Role</label>
         <select id="newUserRole">
@@ -594,7 +230,6 @@
           <option value="admin">Admin</option>
         </select>
       </div>
-
       <div class="modal-footer">
         <button class="btn-cancel" onclick="closeUserModal()">Cancel</button>
         <button class="btn-save" onclick="createUser()">Add User</button>
@@ -602,12 +237,23 @@
     </div>
   </div>
 
-  
+  <!-- NEW TEAM MODAL -->
+  <div class="modal-overlay" id="teamModal">
+    <div class="modal">
+      <h2>🏢 Add New Team</h2>
+      <div class="form-group"><label>Team Name</label><input type="text" id="newTeamName" placeholder="Enter team name" /></div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeTeamModal()">Cancel</button>
+        <button class="btn-save" onclick="createTeam()">Add Team</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const BASE = '/odata/v4/ccentrik';
     let currentUser = null;
     let allUsers = [];
-    let currentTaskID = null; // Abhi kaunsa task chat mein khula hai
+    let currentTaskID = null;
 
     // ─── LOGIN ───
     async function doLogin() {
@@ -615,7 +261,6 @@
       const password = document.getElementById('loginPassword').value.trim();
       const errorEl = document.getElementById('loginError');
 
-      // Email aur password dono API se match karo
       const res = await fetch(`${BASE}/Users?$filter=email eq '${email}' and password eq '${password}'`);
       const data = await res.json();
 
@@ -624,7 +269,6 @@
         return;
       }
 
-      // Login success!
       const user = data.value[0];
       currentUser = user;
       errorEl.style.display = 'none';
@@ -632,11 +276,9 @@
       document.getElementById('dashboard').style.display = 'block';
       document.getElementById('loggedUserName').textContent = user.name;
       document.getElementById('loggedUserRole').textContent = user.role;
-
       loadAll();
     }
 
-    // Enter dabane par bhi login ho
     document.getElementById('loginPassword').addEventListener('keypress', e => {
       if (e.key === 'Enter') doLogin();
     });
@@ -657,44 +299,41 @@
     }
 
     // ─── TASKS ───
-async function loadTasks() {
-  let url = `${BASE}/Tasks`;
+    async function loadTasks() {
+      let url = `${BASE}/Tasks`;
+      if (currentUser.role === 'member') {
+        url = `${BASE}/Tasks?$filter=assignedTo_ID eq ${currentUser.ID}`;
+      }
 
-  // Agar member hai toh sirf apne tasks dikhao
-  // Agar admin ya manager hai toh sab tasks dikhao
-  if (currentUser.role === 'member') {
-    url = `${BASE}/Tasks?$filter=assignedTo_ID eq ${currentUser.ID}`;
-  }
+      const res = await fetch(url);
+      const data = await res.json();
+      const tasks = data.value;
 
-  const res = await fetch(url);
-  const data = await res.json();
-  const tasks = data.value;
+      document.getElementById('totalTasks').textContent = tasks.length;
+      document.getElementById('pendingTasks').textContent = tasks.filter(t => t.status === 'Pending').length;
+      document.getElementById('inProgressTasks').textContent = tasks.filter(t => t.status === 'InProgress').length;
+      document.getElementById('doneTasks').textContent = tasks.filter(t => t.status === 'Done').length;
 
-  document.getElementById('totalTasks').textContent = tasks.length;
-  document.getElementById('pendingTasks').textContent = tasks.filter(t => t.status === 'Pending').length;
-  document.getElementById('inProgressTasks').textContent = tasks.filter(t => t.status === 'InProgress').length;
-  document.getElementById('doneTasks').textContent = tasks.filter(t => t.status === 'Done').length;
+      const tbody = document.getElementById('tasksList');
+      tbody.innerHTML = '';
 
-  const tbody = document.getElementById('tasksList');
-  tbody.innerHTML = '';
+      if (tasks.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#888;padding:20px">No tasks assigned yet!</td></tr>`;
+        return;
+      }
 
-  if (tasks.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#888; padding:20px">No tasks assigned yet!</td></tr>`;
-    return;
-  }
-
-  tasks.forEach(task => {
-    tbody.innerHTML += `
-      <tr class="task-row" onclick="openChatModal(${task.ID}, '${task.title}', '${task.description || ''}')">
-        <td>${task.title}</td>
-        <td><span class="badge ${task.priority}">${task.priority}</span></td>
-        <td><span class="badge ${task.status}">${task.status}</span></td>
-        <td>${task.dueDate || '-'}</td>
-        <td><span class="chat-hint">💬 Chat</span></td>
-        ${currentUser.role === 'admin' ? `<td><button onclick="deleteTask(event, ${task.ID})" style="background:#fee2e2;color:#ef4444;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">🗑 Delete</button></td>` : '<td></td>'}
-      </tr>`;
-  });
-}
+      tasks.forEach(task => {
+        tbody.innerHTML += `
+          <tr class="task-row" onclick="openChatModal(${task.ID}, '${task.title}', '${task.description || ''}')">
+            <td>${task.title}</td>
+            <td><span class="badge ${task.priority}">${task.priority}</span></td>
+            <td><span class="badge ${task.status}">${task.status}</span></td>
+            <td>${task.dueDate || '-'}</td>
+            <td><span class="chat-hint">💬 Chat</span></td>
+            <td>${currentUser.role === 'admin' ? `<button onclick="deleteTask(event,${task.ID})" style="background:#fee2e2;color:#ef4444;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">🗑</button>` : ''}</td>
+          </tr>`;
+      });
+    }
 
     // ─── USERS ───
     async function loadUsers() {
@@ -710,7 +349,7 @@ async function loadTasks() {
             <td>${user.name}</td>
             <td>${user.email}</td>
             <td><span class="badge ${user.role}">${user.role}</span></td>
-            ${currentUser.role === 'admin' ? `<td><button onclick="deleteUser(event, ${user.ID})" style="background:#fee2e2;color:#ef4444;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">🗑 Delete</button></td>` : '<td></td>'}
+            <td>${currentUser.role === 'admin' ? `<button onclick="deleteUser(event,${user.ID})" style="background:#fee2e2;color:#ef4444;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">🗑</button>` : ''}</td>
           </tr>`;
       });
 
@@ -728,21 +367,20 @@ async function loadTasks() {
       const tbody = document.getElementById('teamsList');
       tbody.innerHTML = '';
       data.value.forEach(team => {
-        tbody.innerHTML += `<tr><td>${team.name}</td></tr>`;
+        tbody.innerHTML += `
+          <tr>
+            <td>${team.name}</td>
+            <td>${currentUser.role === 'admin' ? `<button onclick="deleteTeam(event,${team.ID})" style="background:#fee2e2;color:#ef4444;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;">🗑</button>` : ''}</td>
+          </tr>`;
       });
     }
 
-    // ─── CHAT MODAL ───
-    // Task pe click karne par chat khulti hai
+    // ─── CHAT ───
     async function openChatModal(taskID, title, desc) {
       currentTaskID = taskID;
-
-      // Task ka title aur description chat header mein dikhao
       document.getElementById('chatTaskTitle').textContent = title;
       document.getElementById('chatTaskDesc').textContent = desc || 'No description';
       document.getElementById('chatModal').classList.add('open');
-
-      // Is task ke comments load karo
       await loadComments();
     }
 
@@ -751,12 +389,10 @@ async function loadTasks() {
       currentTaskID = null;
     }
 
-    // Is task ke saare comments load karo
     async function loadComments() {
       const res = await fetch(`${BASE}/Comments?$filter=task_ID eq ${currentTaskID}&$orderby=ID asc`);
       const data = await res.json();
       const comments = data.value;
-
       const messagesDiv = document.getElementById('chatMessages');
       messagesDiv.innerHTML = '';
 
@@ -765,14 +401,10 @@ async function loadTasks() {
         return;
       }
 
-      // Har comment ke liye bubble banao
       comments.forEach(comment => {
-        // User ka naam dhundo
         const user = allUsers.find(u => u.ID === comment.user_ID);
         const userName = user ? user.name : 'Unknown';
         const userRole = user ? user.role : '';
-
-        // Meri message right side — doosron ki left side
         const isMine = comment.user_ID === currentUser.ID;
 
         messagesDiv.innerHTML += `
@@ -783,23 +415,18 @@ async function loadTasks() {
           </div>`;
       });
 
-      // Scroll to bottom — latest message dikhao
       messagesDiv.scrollTop = messagesDiv.scrollHeight;
     }
 
-    // Naya comment send karo
     async function sendComment() {
       const input = document.getElementById('chatInput');
       const message = input.value.trim();
-
       if (!message) return;
 
-      // Naya ID generate karo
       const res = await fetch(`${BASE}/Comments`);
       const data = await res.json();
       const newID = data.value.length + 1;
 
-      // Current date/time
       const now = new Date();
       const createdAt = now.getFullYear() + '-' +
         String(now.getMonth()+1).padStart(2,'0') + '-' +
@@ -807,37 +434,23 @@ async function loadTasks() {
         String(now.getHours()).padStart(2,'0') + ':' +
         String(now.getMinutes()).padStart(2,'0');
 
-      // Server ko POST request bhejo — comment save karo
       await fetch(`${BASE}/Comments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ID: newID,
-          message,
-          createdAt,
-          task_ID: currentTaskID,
-          user_ID: currentUser.ID
-        })
+        body: JSON.stringify({ ID: newID, message, createdAt, task_ID: currentTaskID, user_ID: currentUser.ID })
       });
 
-      // Input khali karo aur comments reload karo
       input.value = '';
       await loadComments();
     }
 
-    // Enter dabane par comment send ho
     document.getElementById('chatInput').addEventListener('keypress', e => {
       if (e.key === 'Enter') sendComment();
     });
 
     // ─── TASK MODAL ───
-    function openTaskModal() {
-      document.getElementById('taskModal').classList.add('open');
-    }
-
-    function closeTaskModal() {
-      document.getElementById('taskModal').classList.remove('open');
-    }
+    function openTaskModal() { document.getElementById('taskModal').classList.add('open'); }
+    function closeTaskModal() { document.getElementById('taskModal').classList.remove('open'); }
 
     async function createTask() {
       const title = document.getElementById('taskTitle').value.trim();
@@ -855,17 +468,7 @@ async function loadTasks() {
       await fetch(`${BASE}/Tasks`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ID: newID,
-          title,
-          description,
-          priority,
-          status: 'Pending',
-          dueDate: dueDate || null,
-          assignedTo_ID: assignedTo,
-          assignedBy_ID: currentUser.ID,
-          team_ID: 1
-        })
+        body: JSON.stringify({ ID: newID, title, description, priority, status: 'Pending', dueDate: dueDate || null, assignedTo_ID: assignedTo, assignedBy_ID: currentUser.ID, team_ID: 1 })
       });
 
       closeTaskModal();
@@ -873,13 +476,8 @@ async function loadTasks() {
     }
 
     // ─── USER MODAL ───
-    function openUserModal() {
-      document.getElementById('userModal').classList.add('open');
-    }
-
-    function closeUserModal() {
-      document.getElementById('userModal').classList.remove('open');
-    }
+    function openUserModal() { document.getElementById('userModal').classList.add('open'); }
+    function closeUserModal() { document.getElementById('userModal').classList.remove('open'); }
 
     async function createUser() {
       const name = document.getElementById('newUserName').value.trim();
@@ -901,40 +499,55 @@ async function loadTasks() {
 
       closeUserModal();
       loadUsers();
+    }
 
-      // ─── DELETE TASK ───
+    // ─── TEAM MODAL ───
+    function openTeamModal() { document.getElementById('teamModal').classList.add('open'); }
+    function closeTeamModal() { document.getElementById('teamModal').classList.remove('open'); }
+
+    async function createTeam() {
+      const name = document.getElementById('newTeamName').value.trim();
+      if (!name) return alert('Team name is required!');
+
+      const res = await fetch(`${BASE}/Teams`);
+      const data = await res.json();
+      const newID = data.value.length + 1;
+
+      await fetch(`${BASE}/Teams`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ID: newID, name, manager_ID: currentUser.ID })
+      });
+
+      closeTeamModal();
+      loadTeams();
+    }
+
+    // ─── DELETE TASK ───
     async function deleteTask(event, taskID) {
       event.stopPropagation();
       if (!confirm('Are you sure you want to delete this task?')) return;
-
-      await fetch(`${BASE}/Tasks(${taskID})`, {
-        method: 'DELETE'
-      });
-
+      await fetch(`${BASE}/Tasks(${taskID})`, { method: 'DELETE' });
       loadTasks();
     }
 
     // ─── DELETE USER ───
     async function deleteUser(event, userID) {
       event.stopPropagation();
-
-      if (userID === currentUser.ID) {
-        alert('You cannot delete yourself!');
-        return;
-      }
-
+      if (userID === currentUser.ID) { alert('You cannot delete yourself!'); return; }
       if (!confirm('Are you sure you want to delete this user?')) return;
-
-      await fetch(`${BASE}/Users(${userID})`, {
-        method: 'DELETE'
-      });
-
+      await fetch(`${BASE}/Users(${userID})`, { method: 'DELETE' });
       loadUsers();
     }
 
+    // ─── DELETE TEAM ───
+    async function deleteTeam(event, teamID) {
+      event.stopPropagation();
+      if (!confirm('Are you sure you want to delete this team?')) return;
+      await fetch(`${BASE}/Teams(${teamID})`, { method: 'DELETE' });
+      loadTeams();
+    }
 
-  }
   </script>
-
 </body>
 </html>
