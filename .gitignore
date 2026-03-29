@@ -6,6 +6,8 @@ gen/
 .cdsrc-private.json
 default-*.json
 *.sqlite
+*.db-shm
+*.db-wal
 
 # MTA
 mta_archives/
